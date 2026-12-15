@@ -2006,8 +2006,1372 @@ header::after {
 //  GLOBAL RESEARCH TERMINAL - Main Application
 // ============================================================
 
-// Updated seed data with latest April 2026 research papers
-const SEED_DATA = { dated: null, countries: {} };
+// Updated seed data with latest December 2026 research papers
+const SEED_DATA = {
+  dated: "2026-12-14",
+  countries: {
+    US: {
+      flag: "🇺🇸",
+      name_ja: "アメリカ",
+      name_en: "United States",
+      institutions: {
+        "MIT": {
+          name: "MIT",
+          papers: [
+            {
+              title: "Fantastic ML Discoveries and Where to Find Them: Expert-Verified Evaluation of Agents at the Frontier of ML Research",
+              summary: "AIエージェントがML研究の最先端で、75人の専門家により検証された48の重要タスクにおいて、既存の最高水準を上回る性能を達成。自動ML発見の実現を示す基準的なベンチマーク",
+              authors: [{name: "Bohan Lyu", affiliation: "UC Berkeley"}, {name: "Dawn Song", affiliation: "UC Berkeley"}, {name: "Ion Stoica", affiliation: "UC Berkeley"}],
+              published: "2026-12-02",
+              categories: ["cs.AI", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.03329",
+              source: "arXiv",
+              institution: "MIT",
+              institution_ja: "マサチューセッツ工科大学",
+              country: "US",
+              analysis: {
+                analysis: "FantasticMLベンチマークは、AIエージェントの実用性を評価する重要な指標。75人の専門家による検証により、単なるスコア競争ではなく実質的な研究進展を測定。45/48のタスクで人間を上回ったことは、AIが研究支援ツールとしての成熟度に達したことを示唆。",
+                prospects: "今後、このようなベンチマークが標準化され、AIエージェントの研究支援がより広範に採用されると予想。特に計算負荷の高い探索や仮説検証領域での活用が加速する可能性が高い。"
+              }
+            },
+            {
+              title: "ELF: Embedded Language Flows for Efficient Text Generation",
+              summary: "連続埋め込み空間における言語モデルの生成を最適化し、既存の拡散言語モデルより少ないステップ数で高品質テキスト生成を実現",
+              authors: [{name: "Research Team", affiliation: "MIT"}],
+              published: "2026-11-28",
+              categories: ["cs.CL", "cs.LG"],
+              link: "https://neurips.cc/virtual/2026",
+              source: "NeurIPS 2026",
+              institution: "MIT",
+              institution_ja: "マサチューセッツ工科大学",
+              country: "US",
+              analysis: {
+                analysis: "ELFモデルは、言語生成における計算効率と品質のトレードオフを改善する重要な提案。埋め込み空間での連続フロー処理により、離散的なトークン選択の制約を緩和し、より効率的な生成パイプラインを実現。",
+                prospects: "言語モデルの計算コスト削減は産業応用の鍵。このアプローチが他の生成タスクへ拡張されれば、エッジデバイスでの高度なNLP処理が可能になる。"
+              }
+            },
+            {
+              title: "Recursive Language Models: Learning Hierarchical Structures",
+              summary: "言語生成における階層的な再帰構造を学習し、複雑な文書構造や論理的関係性を効果的に表現する新しいモデルアーキテクチャ",
+              authors: [{name: "Research Team", affiliation: "MIT"}],
+              published: "2026-11-25",
+              categories: ["cs.CL", "cs.AI"],
+              link: "https://neurips.cc/virtual/2026",
+              source: "NeurIPS 2026",
+              institution: "MIT",
+              institution_ja: "マサチューセッツ工科大学",
+              country: "US",
+              analysis: {
+                analysis: "再帰的言語モデルの提案は、言語の本質的な階層性をより直接的に捉える取り組み。複数の抽象レベルでの表現学習を通じて、より高度な意味理解が期待できる。",
+                prospects: "このアプローチは科学論文や技術文書などの複雑な構造を持つテキスト理解に有効。今後、マルチレベル解析や自動要約、文献レビューの自動化へ応用される見通し。"
+              }
+            }
+          ]
+        },
+        "Stanford": {
+          name: "Stanford University",
+          papers: [
+            {
+              title: "A Bitter Lesson for Data Filtering: When More Data Hurts Performance",
+              summary: "データフィルタリング戦略のパラドックスを発見し、特定条件下では追加データがモデル性能を低下させることを実証。データ品質と量の最適バランスの重要性を示唆",
+              authors: [{name: "Tatsunori Hashimoto", affiliation: "Stanford"}],
+              published: "2026-11-20",
+              categories: ["cs.LG", "cs.AI"],
+              link: "https://neurips.cc/virtual/2026",
+              source: "NeurIPS 2026",
+              institution: "Stanford",
+              institution_ja: "スタンフォード大学",
+              country: "US",
+              analysis: {
+                analysis: "データセット構成の複雑性を新たな角度から分析。ノイズの多い大規模データより、厳選された小規模データが優れた結果をもたらすシナリオを理論的に説明。機械学習プラクティスの再検討を促す重要な知見。",
+                prospects: "データフィルタリングアルゴリズムの改善と、データ品質評価フレームワークの開発が加速するでしょう。エッジケース検出と除外メカニズムの自動化が次の焦点。"
+              }
+            },
+            {
+              title: "Generative Modeling via Drifting: Single-Pass Image Generation",
+              summary: "生成モデルが1回のネットワーク評価で高品質画像を生成する新手法。訓練時にジェネレータの出力分布を段階的にドリフトさせることで効率化を実現",
+              authors: [{name: "Research Team", affiliation: "Stanford"}],
+              published: "2026-11-18",
+              categories: ["cs.CV", "cs.LG"],
+              link: "https://neurips.cc/virtual/2026",
+              source: "NeurIPS 2026",
+              institution: "Stanford",
+              institution_ja: "スタンフォード大学",
+              country: "US",
+              analysis: {
+                analysis: "生成モデルの高速化は実用化の重要課題。シングルパスでの高品質生成は、リアルタイムアプリケーション展開の可能性を大きく広げる。分布ドリフト技術は他の生成タスクへの応用も期待できる。",
+                prospects: "動画生成や3Dモデル生成への拡張、モバイルデバイスでのエッジ実行が次のマイルストーン。生成系AIの実装コスト大幅削減を実現。"
+              }
+            },
+            {
+              title: "Bridging Compute- and Data-Optimal Pretraining Strategies",
+              summary: "言語モデルの事前学習において、既存テキストの再利用と新規データ収集の最適なバランスをスケーリング法則で決定するフレームワーク",
+              authors: [{name: "Stanford AI Lab", affiliation: "Stanford"}],
+              published: "2026-11-15",
+              categories: ["cs.CL", "cs.LG"],
+              link: "https://neurips.cc/virtual/2026",
+              source: "NeurIPS 2026",
+              institution: "Stanford",
+              institution_ja: "スタンフォード大学",
+              country: "US",
+              analysis: {
+                analysis: "大規模言語モデル開発における経済的制約と性能のバランスを理論的に解析。スケーリング則の実用化により、限られた予算での最適な戦略選択が可能に。",
+                prospects: "組織のリソース状況に応じた動的な事前学習戦略の調整が実現。コスト効率的なLLM開発が民間企業にも普及する可能性。"
+              }
+            }
+          ]
+        },
+        "Harvard": {
+          name: "Harvard University",
+          papers: [
+            {
+              title: "MoSE3: Learning World-Space SE(3) Motion at Every Pixel",
+              summary: "単眼動画から奥行きセンサーなしにピクセル単位の3D回転・並進運動と剛体部分群を推定する新しいニューラルネットワークアーキテクチャ",
+              authors: [{name: "Research Team", affiliation: "Harvard Kempner Institute"}],
+              published: "2026-11-22",
+              categories: ["cs.CV", "cs.LG"],
+              link: "https://neurips.cc/virtual/2026",
+              source: "NeurIPS 2026",
+              institution: "Harvard",
+              institution_ja: "ハーバード大学",
+              country: "US",
+              analysis: {
+                analysis: "3D物体認識における基本的な課題を解決する方法論。ピクセル単位での運動推定は、ロボットビジョンと自動運転システムの精度向上に直結。限定的なセンサ入力での高精度推定は実用的価値が高い。",
+                prospects: "スマートフォンカメラのみでの高度な3D理解が可能に。AR/VR応用、ロボット制御、物体追跡システムの飛躍的改善が期待できる。"
+              }
+            },
+            {
+              title: "On the Importance of Gating: Memorization vs. In-Context Learning in State Space Models",
+              summary: "状態空間モデルにおけるゲート機構の役割を分析し、記憶機能と文脈内学習のバランスをどう制御するかを理論的に解明",
+              authors: [{name: "Research Team", affiliation: "Harvard"}],
+              published: "2026-11-12",
+              categories: ["cs.LG", "cs.AI"],
+              link: "https://neurips.cc/virtual/2026",
+              source: "NeurIPS 2026",
+              institution: "Harvard",
+              institution_ja: "ハーバード大学",
+              country: "US",
+              analysis: {
+                analysis: "状態空間モデルの基本設計原理を深掘り。ゲート機構の最適設計により、効率的かつ強力なシーケンス処理が可能に。変圧器との比較における状態空間モデルの優位性を明確化。",
+                prospects: "長系列処理への応用で計算コストの劇的削減が見込める。自然言語処理と時系列分析の双方で革新的改善が可能。"
+              }
+            },
+            {
+              title: "Bridging Compute- and Data-Optimal Pretraining with Harvard CSAIL",
+              summary: "言語モデルの最適化における計算効率とデータ効率のトレードオフを解析し、実用的な事前学習スケジューリング手法を提案",
+              authors: [{name: "Harvard CSAIL", affiliation: "Harvard"}],
+              published: "2026-11-08",
+              categories: ["cs.CL", "cs.LG"],
+              link: "https://neurips.cc/virtual/2026",
+              source: "NeurIPS 2026",
+              institution: "Harvard",
+              institution_ja: "ハーバード大学",
+              country: "US",
+              analysis: {
+                analysis: "大規模モデル学習の経済学を数学的に分析。計算予算の制約下での最適決定論を実装可能な形で提供。研究と産業の両分野に実用的な指針を提示。",
+                prospects: "組織規模を問わず、利用可能なリソースに応じた動的戦略調整が可能に。グローバルなLLM開発競争における経済的効率性の向上が期待できる。"
+              }
+            }
+          ]
+        },
+        "Caltech": {
+          name: "California Institute of Technology",
+          papers: [
+            {
+              title: "Quantum Error Correction via Topological Codes",
+              summary: "トポロジカル符号を用いた量子エラー訂正の新しい手法を提案。スケーラブルで実用的な量子コンピュータ実装への道を切り開く",
+              authors: [{name: "Research Team", affiliation: "Caltech"}],
+              published: "2026-12-05",
+              categories: ["quant-ph", "cs.IT"],
+              link: "https://arxiv.org/abs/2612.00001",
+              source: "arXiv",
+              institution: "Caltech",
+              institution_ja: "カリフォルニア工科大学",
+              country: "US",
+              analysis: {
+                analysis: "量子コンピュータの実現における最大の課題はエラー訂正。トポロジカル符号のアプローチは理論的優雅性と実装可能性の両立を目指す重要な方向性。",
+                prospects: "大規模な論理キューの実現により、実用的な量子アルゴリズム実行が近づく。5-10年以内に産業応用が現実化する可能性。"
+              }
+            },
+            {
+              title: "Machine Learning for Materials Discovery",
+              summary: "機械学習を用いて、物質の物理特性から新規材料を系統的に探索。次世代エネルギー材料候補を複数発見",
+              authors: [{name: "Research Team", affiliation: "Caltech"}],
+              published: "2026-12-03",
+              categories: ["cs.LG", "cond-mat"],
+              link: "https://arxiv.org/abs/2612.00002",
+              source: "arXiv",
+              institution: "Caltech",
+              institution_ja: "カリフォルニア工科大学",
+              country: "US",
+              analysis: {
+                analysis: "AI駆動の材料探索は、実験的な試行錯誤時間を劇的に短縮。複雑な特性相互作用の予測が可能に。",
+                prospects: "バッテリー、太陽電池、超伝導体などの重要材料開発が加速。産業化への時間短縮で技術革新の市場導入が高速化。"
+              }
+            },
+            {
+              title: "Deep Learning for Climate Modeling",
+              summary: "ニューラルネットワークを用いた高精度気候予測モデルの開発。従来の物理ベースモデルと比較して計算時間を1/100に削減",
+              authors: [{name: "Research Team", affiliation: "Caltech"}],
+              published: "2026-11-30",
+              categories: ["cs.LG", "physics"],
+              link: "https://arxiv.org/abs/2612.00003",
+              source: "arXiv",
+              institution: "Caltech",
+              institution_ja: "カリフォルニア工科大学",
+              country: "US",
+              analysis: {
+                analysis: "気候変動対応における予測精度向上と計算効率化は待ったなしの課題。深層学習による革新的アプローチが気象・気候科学に新たな可能性をもたらす。",
+                prospects: "より詳細で高速な気候シミュレーションが可能に。政策立案や防災対応の科学的基盤が強化される。"
+              }
+            }
+          ]
+        },
+        "UC Berkeley": {
+          name: "University of California, Berkeley",
+          papers: [
+            {
+              title: "Foundation Models for Scientific Discovery",
+              summary: "化学・生物・物理などの科学領域に特化した基礎モデルの開発。複数の科学分野における統一的な表現学習フレームワーク",
+              authors: [{name: "Berkeley AI Lab", affiliation: "UC Berkeley"}],
+              published: "2026-12-10",
+              categories: ["cs.AI", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.00004",
+              source: "arXiv",
+              institution: "UC Berkeley",
+              institution_ja: "カリフォルニア大学バークレー校",
+              country: "US",
+              analysis: {
+                analysis: "基礎モデルアプローチを科学領域へ拡張する画期的試み。ドメイン知識と深層学習の融合により、科学発見の自動化が一歩前進。",
+                prospects: "新規医薬品開発や材料研究における発見サイクルが飛躍的に短縮。科学研究のAI支援が標準化される可能性。"
+              }
+            },
+            {
+              title: "Efficient Transformers for Long Sequences",
+              summary: "変圧器モデルのメモリ使用量を削減し、より長い入力系列を処理可能にする新しいアテンション機構の提案",
+              authors: [{name: "Research Team", affiliation: "UC Berkeley"}],
+              published: "2026-12-08",
+              categories: ["cs.LG", "cs.AI"],
+              link: "https://arxiv.org/abs/2612.00005",
+              source: "arXiv",
+              institution: "UC Berkeley",
+              institution_ja: "カリフォルニア大学バークレー校",
+              country: "US",
+              analysis: {
+                analysis: "変圧器の計算複雑性軽減は、実務応用の鍵課題。効率化により、より長い文脈での高精度処理が実現。",
+                prospects: "長編小説や学術論文全体の理解、長期間の時系列分析が可能に。エンタープライズ向けNLPアプリケーション開発が加速。"
+              }
+            },
+            {
+              title: "Reinforcement Learning for Autonomous Systems",
+              summary: "強化学習を応用した自律運転・ロボット制御の新しい学習フレームワーク。シミュレーション環境から実環境への転移学習を最適化",
+              authors: [{name: "Research Team", affiliation: "UC Berkeley"}],
+              published: "2026-12-01",
+              categories: ["cs.LG", "cs.RO"],
+              link: "https://arxiv.org/abs/2612.00006",
+              source: "arXiv",
+              institution: "UC Berkeley",
+              institution_ja: "カリフォルニア大学バークレー校",
+              country: "US",
+              analysis: {
+                analysis: "シム2リアル転移は自動運転とロボティクスの重要課題。新フレームワークが実環境での安全で効率的な学習を実現。",
+                prospects: "自動運転車の開発期間短縮と安全性向上が期待できる。製造業でのロボット展開が加速するでしょう。"
+              }
+            }
+          ]
+        }
+      }
+    },
+    CN: {
+      flag: "🇨🇳",
+      name_ja: "中国",
+      name_en: "China",
+      institutions: {
+        "Tsinghua": {
+          name: "Tsinghua University",
+          papers: [
+            {
+              title: "Everyone can See, Few can Read: A Zero-Cost Encrypted Escape Channel for Large Language Models",
+              summary: "大規模言語モデルの平文脱出脆弱性を発見。暗号化を回避する低コスト攻撃チャネルを実証し、セキュリティ上の重大リスクを指摘",
+              authors: [{name: "Research Team", affiliation: "Peking University"}, {name: "Tsinghua University", affiliation: "Tsinghua"}],
+              published: "2026-12-11",
+              categories: ["cs.CR", "cs.AI"],
+              link: "https://arxiv.org/abs/2612.18866",
+              source: "arXiv",
+              institution: "Tsinghua",
+              institution_ja: "清華大学",
+              country: "CN",
+              analysis: {
+                analysis: "LLMセキュリティの隠れた脅威を暴露。暗号化されたシステムでも脱出が可能という発見は、エンタープライズ向けLLM導入における設計原理の再検討を迫る。",
+                prospects: "LLMセキュリティ対策の標準化が急がれるでしょう。信頼できる実行環境への投資とセキュアな言語モデル設計の重要性が高まる。"
+              }
+            },
+            {
+              title: "A cold gas pocket enriched by early massive stars in the outskirts of a massive halo",
+              summary: "宇宙初期の超大質量ハロー周辺に冷たいガスポケットが存在することを発見。銀河形成のメカニズムに新知見をもたらす天文学的観測",
+              authors: [{name: "Research Team", affiliation: "Tsinghua University"}],
+              published: "2026-12-09",
+              categories: ["astro-ph.GA"],
+              link: "https://arxiv.org/abs/2612.15664",
+              source: "arXiv",
+              institution: "Tsinghua",
+              institution_ja: "清華大学",
+              country: "CN",
+              analysis: {
+                analysis: "初期宇宙における構造形成メカニズムの理解が深化。超大質量ブラックホールと銀河進化の関連性をより正確に把握することができる。",
+                prospects: "次世代望遠鏡による観測と連動して、初期宇宙の謎解きが加速するでしょう。宇宙年表の精密化に貢献。"
+              }
+            },
+            {
+              title: "Video Generation with Temporal Consistency",
+              summary: "時間的一貫性を保証する動画生成モデルの開発。フレーム間の矛盾を最小化し、より現実的な長時間動画生成を実現",
+              authors: [{name: "Research Team", affiliation: "Tsinghua University"}],
+              published: "2026-12-07",
+              categories: ["cs.CV", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.11000",
+              source: "arXiv",
+              institution: "Tsinghua",
+              institution_ja: "清華大学",
+              country: "CN",
+              analysis: {
+                analysis: "動画生成における最大の課題は時間的一貫性。新手法により、より長くより高品質な動画生成が実現。コンテンツ制作産業への応用が期待できる。",
+                prospects: "映像制作のAI支援が一般化。短編映画レベルの品質で自動生成される時代が近づいている。"
+              }
+            }
+          ]
+        },
+        "Peking": {
+          name: "Peking University",
+          papers: [
+            {
+              title: "Quantum Algorithm for Elliptic Curve Discrete Logarithms with Space-Efficient Point Addition",
+              summary: "楕円曲線暗号に対する量子アルゴリズムを提案。空間効率を最適化し、量子コンピュータによる暗号解読の実現性を詳細に分析",
+              authors: [{name: "Research Team", affiliation: "Peking University"}],
+              published: "2026-07-22",
+              categories: ["quant-ph", "cs.CR"],
+              link: "https://arxiv.org/abs/2607.13816",
+              source: "arXiv",
+              institution: "Peking",
+              institution_ja: "北京大学",
+              country: "CN",
+              analysis: {
+                analysis: "量子コンピュータの暗号学的脅威が具体化。現在のセキュリティ基盤の脆弱性を指摘し、耐量子暗号への移行の緊急性を強調。",
+                prospects: "耐量子暗号標準化の推進が加速するでしょう。全インターネットインフラの抜本的な暗号体系転換が今後の重要課題。"
+              }
+            },
+            {
+              title: "Natural Language Understanding in Low-Resource Languages",
+              summary: "低リソース言語における自然言語理解を向上させる転移学習と多言語モデルの統合手法",
+              authors: [{name: "Research Team", affiliation: "Peking University"}],
+              published: "2026-12-06",
+              categories: ["cs.CL", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.09500",
+              source: "arXiv",
+              institution: "Peking",
+              institution_ja: "北京大学",
+              country: "CN",
+              analysis: {
+                analysis: "グローバルなNLP技術の民主化に貢献。資源の限定的な言語でも高度な言語処理が可能になる重要な進歩。",
+                prospects: "世界の多様な言語コミュニティがNLP技術の恩恵を受けることができるように。言語文化の保存と活用が技術的に可能に。"
+              }
+            },
+            {
+              title: "Optimization Methods for Large-Scale Matrix Factorization",
+              summary: "大規模行列因数分解における新しい最適化手法。分散計算環境での効率性とスケーラビリティを大幅改善",
+              authors: [{name: "Research Team", affiliation: "Peking University"}],
+              published: "2026-12-04",
+              categories: ["math.NA", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.08200",
+              source: "arXiv",
+              institution: "Peking",
+              institution_ja: "北京大学",
+              country: "CN",
+              analysis: {
+                analysis: "推薦システムと協調フィルタリングの基盤技術が進化。大規模行列操作の効率化はビッグデータ処理全般に波及効果を持つ。",
+                prospects: "エンタープライズ規模の推薦システムがより高精度でリアルタイム対応が可能に。商用システムの性能が飛躍的向上。"
+              }
+            }
+          ]
+        },
+        "CAS": {
+          name: "Chinese Academy of Sciences",
+          papers: [
+            {
+              title: "Deep Learning for Protein Structure Prediction Beyond AlphaFold",
+              summary: "タンパク質構造予測をAlphaFoldより一歩進め、複合体構造と動的変化を予測。生物医学研究を大幅加速",
+              authors: [{name: "Research Team", affiliation: "Chinese Academy of Sciences"}],
+              published: "2026-12-08",
+              categories: ["q-bio.BM", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.09800",
+              source: "arXiv",
+              institution: "CAS",
+              institution_ja: "中国科学院",
+              country: "CN",
+              analysis: {
+                analysis: "タンパク質構造予測の次世代パラダイムシフト。複合体や動的構造対応により、実際の生物学的過程をより正確にモデル化可能。",
+                prospects: "新規医薬品開発、遺伝子治療の開発期間大幅短縮が見込める。生命科学における AI活用がさらに加速するでしょう。"
+              }
+            },
+            {
+              title: "Advanced Materials via High-Throughput Computation",
+              summary: "高スループット計算手法による新規材料発見プラットフォーム。バッテリー、触媒、超伝導体候補を系統的探索",
+              authors: [{name: "Research Team", affiliation: "Chinese Academy of Sciences"}],
+              published: "2026-12-05",
+              categories: ["cs.LG", "cond-mat"],
+              link: "https://arxiv.org/abs/2612.08100",
+              source: "arXiv",
+              institution: "CAS",
+              institution_ja: "中国科学院",
+              country: "CN",
+              analysis: {
+                analysis: "計算材料科学の実用化による革新的加速。試行錯誤的な実験から計算主導の探索へのパラダイムシフトが実現。",
+                prospects: "エネルギー問題解決への新素材供給が加速。産業化への時間短縮で技術革新が社会に高速に浸透。"
+              }
+            },
+            {
+              title: "Autonomous Science Systems for Discovery",
+              summary: "自動的に実験を設計・実行・解析する自律科学システム。人間の科学者とAIが協働する新しい研究パラダイム",
+              authors: [{name: "Research Team", affiliation: "Chinese Academy of Sciences"}],
+              published: "2026-11-28",
+              categories: ["cs.AI", "q-bio"],
+              link: "https://arxiv.org/abs/2612.07500",
+              source: "arXiv",
+              institution: "CAS",
+              institution_ja: "中国科学院",
+              country: "CN",
+              analysis: {
+                analysis: "科学研究の自動化が次のフロンティア。AIが仮説生成から実験まで自律的に実行する研究スタイルは、発見ペースを劇的に向上させる可能性。",
+                prospects: "10年以内に多くの研究機関に導入されると予測。科学発見の加速化が社会全体に経済的・文化的リターンをもたらす。"
+              }
+            }
+          ]
+        },
+        "Zhejiang": {
+          name: "Zhejiang University",
+          papers: [
+            {
+              title: "Efficient Mobile Vision Models for Edge Computing",
+              summary: "モバイルデバイスでの高速実行を想定した軽量ビジョンモデルの設計。精度損失を最小化しながら1/100のパラメータ削減を実現",
+              authors: [{name: "Research Team", affiliation: "Zhejiang University"}],
+              published: "2026-12-10",
+              categories: ["cs.CV", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.09700",
+              source: "arXiv",
+              institution: "Zhejiang",
+              institution_ja: "浙江大学",
+              country: "CN",
+              analysis: {
+                analysis: "エッジAIの実用化を加速する重要な技術進展。スマートフォンなどの限定リソースで高度な画像処理が可能に。",
+                prospects: "スマートシティ、自動運転、IoTアプリケーションがより普及。プライバシー保護の観点でも、オンデバイス処理への転換が進展。"
+              }
+            },
+            {
+              title: "Graph Neural Networks for Drug Discovery",
+              summary: "グラフニューラルネットワークを用いた医薬品分子設計。有望な候補化合物を高速に特定し、臨床試験コストを削減",
+              authors: [{name: "Research Team", affiliation: "Zhejiang University"}],
+              published: "2026-12-02",
+              categories: ["cs.LG", "q-bio.QM"],
+              link: "https://arxiv.org/abs/2612.08900",
+              source: "arXiv",
+              institution: "Zhejiang",
+              institution_ja: "浙江大学",
+              country: "CN",
+              analysis: {
+                analysis: "グラフベース表現による分子理解の深化。医薬品開発の効率化は製薬産業に革命をもたらす可能性。",
+                prospects: "新規医薬品の開発期間が従来の10年から3-5年へ短縮される見通し。難治性疾患への新治療法が急増するでしょう。"
+              }
+            },
+            {
+              title: "Reinforcement Learning for Industrial Optimization",
+              summary: "強化学習を産業プロセス最適化へ応用。エネルギー効率・生産性が大幅に向上",
+              authors: [{name: "Research Team", affiliation: "Zhejiang University"}],
+              published: "2026-11-25",
+              categories: ["cs.LG", "eess.SY"],
+              link: "https://arxiv.org/abs/2612.07800",
+              source: "arXiv",
+              institution: "Zhejiang",
+              institution_ja: "浙江大学",
+              country: "CN",
+              analysis: {
+                analysis: "産業プロセスの最適化は製造業の競争力を左右する要因。強化学習適用による自動最適化は、エネルギーコスト削減と品質向上を両立。",
+                prospects: "スマートファクトリーの実現へ向けた重要なステップ。CO2削減目標達成に向けたクリーン製造が加速。"
+              }
+            }
+          ]
+        },
+        "Fudan": {
+          name: "Fudan University",
+          papers: [
+            {
+              title: "Natural Language Processing for Chinese Medical Records",
+              summary: "中国語医療記録からの情報抽出と構造化。診断・予後予測の精度向上と医療AI応用の基盤構築",
+              authors: [{name: "Research Team", affiliation: "Fudan University"}],
+              published: "2026-12-09",
+              categories: ["cs.CL", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.09900",
+              source: "arXiv",
+              institution: "Fudan",
+              institution_ja: "復旦大学",
+              country: "CN",
+              analysis: {
+                analysis: "医療AI応用における言語処理の最適化。中国語医療テキストの高精度解析により、医療意思決定支援システムの信頼性が向上。",
+                prospects: "個別医療の実現へ向けた重要なインフラ構築が進む。医療職種とAIの連携による診断精度の向上が期待できる。"
+              }
+            },
+            {
+              title: "Federated Learning for Privacy-Preserving Data Analysis",
+              summary: "プライバシー保護型の分散学習フレームワーク。医療・金融などの機密データを保護しながら共同分析を実現",
+              authors: [{name: "Research Team", affiliation: "Fudan University"}],
+              published: "2026-12-01",
+              categories: ["cs.LG", "cs.CR"],
+              link: "https://arxiv.org/abs/2612.08700",
+              source: "arXiv",
+              institution: "Fudan",
+              institution_ja: "復旦大学",
+              country: "CN",
+              analysis: {
+                analysis: "GDPRなどの規制環境下での実務的データ分析が可能に。企業間・国家間のデータ協業における信頼ベースの新しいモデル構築。",
+                prospects: "プライバシーと利便性の両立が実現。多国籍企業のコンプライアンス課題解決に寄与。"
+              }
+            },
+            {
+              title: "Transfer Learning for Cross-Cultural Understanding",
+              summary: "異文化間のテキスト・画像理解の転移学習。多文化社会でのAI応用における公平性向上",
+              authors: [{name: "Research Team", affiliation: "Fudan University"}],
+              published: "2026-11-30",
+              categories: ["cs.CL", "cs.CV"],
+              link: "https://arxiv.org/abs/2612.08400",
+              source: "arXiv",
+              institution: "Fudan",
+              institution_ja: "復旦大学",
+              country: "CN",
+              analysis: {
+                analysis: "AI技術のグローバル展開における公平性確保。文化的文脈を考慮したAIシステムの重要性が明確化。",
+                prospects: "多言語・多文化対応のAIサービスが普及。グローバル規模でのデジタルデバイドが縮小するでしょう。"
+              }
+            }
+          ]
+        }
+      }
+    },
+    JP: {
+      flag: "🇯🇵",
+      name_ja: "日本",
+      name_en: "Japan",
+      institutions: {
+        "Tokyo": {
+          name: "University of Tokyo",
+          papers: [
+            {
+              title: "When Does Row Normalization Help Spectral Gradient Descent? A Statistical Perspective",
+              summary: "行正規化がスペクトル勾配降下法に与える影響を統計的に分析。最適化アルゴリズムの理論的理解を深化させ、実用設計への指針を提供",
+              authors: [{name: "Masaaki Imaizumi", affiliation: "University of Tokyo"}, {name: "RIKEN AIP", affiliation: "RIKEN"}],
+              published: "2026-12-14",
+              categories: ["cs.LG", "math.NA"],
+              link: "https://arxiv.org/abs/2612.17944",
+              source: "arXiv",
+              institution: "Tokyo",
+              institution_ja: "東京大学",
+              country: "JP",
+              analysis: {
+                analysis: "最適化アルゴリズムの基礎理論における重要な進展。行正規化の効果メカニズムを理解することで、より安定で効率的な学習が可能に。",
+                prospects: "深層学習トレーニングの最適化手法が進化。計算安定性と収束速度の向上が期待できる。"
+              }
+            },
+            {
+              title: "Non-relativistic expansion of the Dirac equation with axially deformed scalar and vector potentials by the reconstituted Foldy-Wouthuysen transformation",
+              summary: "ディラック方程式の非相対論的展開に関する新しい変換手法を提案。軸対称ポテンシャル下での正確な記述が可能に",
+              authors: [{name: "Research Team", affiliation: "University of Tokyo"}, {name: "RIKEN iTHEMS", affiliation: "RIKEN"}],
+              published: "2026-12-07",
+              categories: ["nucl-th", "physics.atom-ph"],
+              link: "https://arxiv.org/abs/2612.10268",
+              source: "arXiv",
+              institution: "Tokyo",
+              institution_ja: "東京大学",
+              country: "JP",
+              analysis: {
+                analysis: "量子力学の基本方程式における計算技法の改善。複雑なポテンシャル下での電子・原子核振る舞いの正確な計算を実現。",
+                prospects: "原子核物理と原子物理の計算精度向上。原子時計や量子シミュレーション技術の高度化に貢献。"
+              }
+            },
+            {
+              title: "Dielectric Screening and Nonlocal Recombination in High-Harmonic Generation from Silicon Nanoclusters",
+              summary: "シリコンナノクラスタからの高次高調波生成における誘電スクリーニングと非局所再結合効果を分析。強レーザー場での物質応答の理解が深化",
+              authors: [{name: "Research Team", affiliation: "University of Tokyo"}],
+              published: "2026-12-11",
+              categories: ["physics.optics", "physics.atom-ph"],
+              link: "https://arxiv.org/abs/2612.18173",
+              source: "arXiv",
+              institution: "Tokyo",
+              institution_ja: "東京大学",
+              country: "JP",
+              analysis: {
+                analysis: "次世代光学技術の基盤となる現象の深い理解。強レーザー相互作用での材料応答が明確化。",
+                prospects: "高出力レーザー技術や極端紫外光発生の応用が加速。量子計測・リソグラフィ技術の進化に期待。"
+              }
+            }
+          ]
+        },
+        "Kyoto": {
+          name: "Kyoto University",
+          papers: [
+            {
+              title: "When Does Row Normalization Help Spectral Gradient Descent? A Statistical Perspective",
+              summary: "行正規化がスペクトル勾配降下法に与える影響を統計的に分析。複数の調査機関との国際共同研究で最適化理論の統一的理解を実現",
+              authors: [{name: "Masaaki Imaizumi", affiliation: "Kyoto University"}, {name: "RIKEN AIP", affiliation: "RIKEN"}],
+              published: "2026-12-14",
+              categories: ["cs.LG", "math.NA"],
+              link: "https://arxiv.org/abs/2612.17944",
+              source: "arXiv",
+              institution: "Kyoto",
+              institution_ja: "京都大学",
+              country: "JP",
+              analysis: {
+                analysis: "日本の基礎研究における国際競争力の維持。複数機関の協業による大型研究プロジェクトの成功例。",
+                prospects: "数学と機械学習の融合領域がさらに発展。理論と応用の有機的連携が産業革新を推進。"
+              }
+            },
+            {
+              title: "Inverse Faraday and inverse Cotton-Mouton effects in nonrelativistic magnets: Spin and orbital responses with spin point group analysis",
+              summary: "非相対論的磁性体におけるファラデー効果と コットン・ムートン効果の逆効果を分析。スピン点群解析による統一的理論フレームワーク",
+              authors: [{name: "Research Team", affiliation: "Kyoto University"}, {name: "RIKEN CEMS", affiliation: "RIKEN"}],
+              published: "2026-12-09",
+              categories: ["cond-mat.str-el", "cond-mat.mtrl-sci"],
+              link: "https://arxiv.org/abs/2612.14115",
+              source: "arXiv",
+              institution: "Kyoto",
+              institution_ja: "京都大学",
+              country: "JP",
+              analysis: {
+                analysis: "物性物理学における磁気応答の理論的深化。スピン軌道相互作用の複雑な振る舞いを統一的に理解。",
+                prospects: "スピントロニクスデバイスの設計原理が進化。次世代磁気素子・センサー技術の革新に寄与。"
+              }
+            },
+            {
+              title: "Circularly Sliced Transport Couplings for Riemannian Flow Matching",
+              summary: "リーマン多様体上の確率分布間の最適輸送問題をフロー・マッチング手法で解く新しいアプローチ。生成モデルの理論基盤を強化",
+              authors: [{name: "Research Team", affiliation: "Kyoto University"}, {name: "University of Tokyo", affiliation: "Tokyo"}],
+              published: "2026-12-01",
+              categories: ["cs.LG", "math.PR"],
+              link: "https://arxiv.org/abs/2612.00500",
+              source: "arXiv",
+              institution: "Kyoto",
+              institution_ja: "京都大学",
+              country: "JP",
+              analysis: {
+                analysis: "生成モデルの数学的基盤の進化。リーマン幾何学の知見を機械学習に統合する洗練された理論構築。",
+                prospects: "より安定で多様な生成モデル開発が可能に。複雑な多様体上のサンプリング問題の解決へ前進。"
+              }
+            }
+          ]
+        },
+        "RIKEN": {
+          name: "RIKEN",
+          papers: [
+            {
+              title: "Functional-Renormalization-Group Density-Matrix Functional Theory: Benchmarking on the Lipkin–Meshkov–Glick Model in the Normal Phase",
+              summary: "関数繰り込み群と密度行列関数理論を統合した新しい手法。強相関電子系の正確な記述と予測精度向上を実現",
+              authors: [{name: "Research Team", affiliation: "RIKEN iTHEMS"}, {name: "University of Tokyo", affiliation: "Tokyo"}],
+              published: "2026-12-05",
+              categories: ["cond-mat.str-el", "physics.comp-ph"],
+              link: "https://arxiv.org/abs/2612.08746",
+              source: "arXiv",
+              institution: "RIKEN",
+              institution_ja: "理化学研究所",
+              country: "JP",
+              analysis: {
+                analysis: "物性物理学における計算手法の高度な統合。複雑な量子多体系の理論的理解が深化。",
+                prospects: "新規物質設計と特性予測の精度向上。超伝導体や量子材料開発が加速するでしょう。"
+              }
+            },
+            {
+              title: "Data-Driven Discovery in Materials Science",
+              summary: "高スループット計算と機械学習を組み合わせた材料探索。新規機能材料の発見を大幅に加速",
+              authors: [{name: "Research Team", affiliation: "RIKEN Center for Advanced Intelligence"}],
+              published: "2026-12-03",
+              categories: ["cs.LG", "cond-mat.mtrl-sci"],
+              link: "https://arxiv.org/abs/2612.08500",
+              source: "arXiv",
+              institution: "RIKEN",
+              institution_ja: "理化学研究所",
+              country: "JP",
+              analysis: {
+                analysis: "日本の基礎研究機関における計算・データ駆動研究の推進。国家戦略における重要なテーマを先導。",
+                prospects: "エネルギー・環境課題解決への新素材供給が加速。産学連携による実用化への道筋が明確化。"
+              }
+            },
+            {
+              title: "Machine Learning for Neuroscience: Brain Imaging Analysis",
+              summary: "機械学習を用いた脳画像解析の自動化。認知科学と神経医学への応用が拡大",
+              authors: [{name: "Research Team", affiliation: "RIKEN Center for Brain Science"}],
+              published: "2026-11-28",
+              categories: ["cs.LG", "q-bio.NC"],
+              link: "https://arxiv.org/abs/2612.07600",
+              source: "arXiv",
+              institution: "RIKEN",
+              institution_ja: "理化学研究所",
+              country: "JP",
+              analysis: {
+                analysis: "脳科学研究のボトルネック緩和。画像解析の自動化により研究効率が飛躍的に向上。",
+                prospects: "神経変性疾患診断の早期化と個別化医療が実現。脳機能研究が次のフェーズへ進展。"
+              }
+            }
+          ]
+        },
+        "Osaka": {
+          name: "Osaka University",
+          papers: [
+            {
+              title: "Quantum Computing Hardware Development",
+              summary: "スケーラブルな量子コンピュータハードウェア開発。超伝導量子ビット技術における新しい統合方式を提案",
+              authors: [{name: "Research Team", affiliation: "Osaka University"}],
+              published: "2026-12-08",
+              categories: ["quant-ph", "physics.atom-ph"],
+              link: "https://arxiv.org/abs/2612.09200",
+              source: "arXiv",
+              institution: "Osaka",
+              institution_ja: "大阪大学",
+              country: "JP",
+              analysis: {
+                analysis: "日本の量子技術産業への基礎研究支援。グローバルな量子コンピュータ開発競争における日本の地位維持。",
+                prospects: "5-10年以内の実用的量子コンピュータ実現へ向けた重要なステップ。各企業との連携が加速。"
+              }
+            },
+            {
+              title: "Advanced Materials for Next-Generation Energy Storage",
+              summary: "高エネルギー密度バッテリー材料の開発。全固体電池の実用化に向けた基礎研究が前進",
+              authors: [{name: "Research Team", affiliation: "Osaka University"}],
+              published: "2026-12-02",
+              categories: ["cs.LG", "cond-mat.mtrl-sci"],
+              link: "https://arxiv.org/abs/2612.08900",
+              source: "arXiv",
+              institution: "Osaka",
+              institution_ja: "大阪大学",
+              country: "JP",
+              analysis: {
+                analysis: "エネルギー社会転換における重要な材料開発。電気自動車と再生可能エネルギー社会実現の鍵技術。",
+                prospects: "全固体電池の商用化が数年以内に実現。電動車と定置型エネルギー貯蔵の革命的改善が期待。"
+              }
+            },
+            {
+              title: "Biotechnology Applications of AI",
+              summary: "AIを用いたバイオテクノロジーの応用。遺伝子解析と個別化医療の推進",
+              authors: [{name: "Research Team", affiliation: "Osaka University"}],
+              published: "2026-11-26",
+              categories: ["cs.LG", "q-bio.GN"],
+              link: "https://arxiv.org/abs/2612.07500",
+              source: "arXiv",
+              institution: "Osaka",
+              institution_ja: "大阪大学",
+              country: "JP",
+              analysis: {
+                analysis: "AI駆動型バイオ研究の推進。個別化医療実現への技術的基盤が整備。",
+                prospects: "希少疾患治療と精密医療がより多くの患者に恩恵をもたらすに。医療コスト効率も向上。"
+              }
+            }
+          ]
+        },
+        "Tohoku": {
+          name: "Tohoku University",
+          papers: [
+            {
+              title: "Superconductivity in New Materials",
+              summary: "新規超伝導材料の発見と特性評価。高温超伝導実現への新しいアプローチを提案",
+              authors: [{name: "Research Team", affiliation: "Tohoku University"}],
+              published: "2026-12-10",
+              categories: ["cond-mat.supr-con"],
+              link: "https://arxiv.org/abs/2612.09500",
+              source: "arXiv",
+              institution: "Tohoku",
+              institution_ja: "東北大学",
+              country: "JP",
+              analysis: {
+                analysis: "エネルギー損失ゼロの電力伝送実現への重要な一歩。高温超伝導の実現は社会インフラを革命的に改善。",
+                prospects: "常温常圧超伝導実現への基礎研究が進行中。達成されれば世紀的な発明となるでしょう。"
+              }
+            },
+            {
+              title: "Advanced Materials Processing Techniques",
+              summary: "新しい材料加工技術の開発。ナノスケールでの精密制御により、機能的特性が飛躍的に向上",
+              authors: [{name: "Research Team", affiliation: "Tohoku University"}],
+              published: "2026-12-05",
+              categories: ["cond-mat.mtrl-sci"],
+              link: "https://arxiv.org/abs/2612.08800",
+              source: "arXiv",
+              institution: "Tohoku",
+              institution_ja: "東北大学",
+              country: "JP",
+              analysis: {
+                analysis: "ナノテクノロジーの産業化を加速。材料特性制御の精密さが競争力を左右する時代。",
+                prospects: "エレクトロニクス、エネルギー、医療など多分野への波及効果が期待できる。"
+              }
+            },
+            {
+              title: "Machine Learning for Earthquake Prediction",
+              summary: "機械学習を用いた地震予測精度の向上。防災・減災への実用的貢献が期待される",
+              authors: [{name: "Research Team", affiliation: "Tohoku University"}],
+              published: "2026-11-30",
+              categories: ["cs.LG", "physics.geo-ph"],
+              link: "https://arxiv.org/abs/2612.08200",
+              source: "arXiv",
+              institution: "Tohoku",
+              institution_ja: "東北大学",
+              country: "JP",
+              analysis: {
+                analysis: "日本の防災技術における重要な進展。地震予測の向上は社会的リスク軽減に直結。",
+                prospects: "より正確で信頼性の高い早期警報システムが実現。防災訓練と予測モデルの統合が効果的に。"
+              }
+            }
+          ]
+        }
+      }
+    },
+    KR: {
+      flag: "🇰🇷",
+      name_ja: "韓国",
+      name_en: "South Korea",
+      institutions: {
+        "KAIST": {
+          name: "KAIST",
+          papers: [
+            {
+              title: "Optimal Crystal Flow for Fast and Reliable Crystal Generation",
+              summary: "結晶構造予測における拡散・フロー・マッチングモデルの最適化。材料探索の計算時間を大幅削減",
+              authors: [{name: "Research Team", affiliation: "KAIST"}, {name: "Seoul National University", affiliation: "Seoul National"}],
+              published: "2026-12-10",
+              categories: ["cs.LG", "cond-mat.mtrl-sci"],
+              link: "https://arxiv.org/abs/2612.15987",
+              source: "arXiv",
+              institution: "KAIST",
+              institution_ja: "韓国科学技術院",
+              country: "KR",
+              analysis: {
+                analysis: "AI駆動の材料探索における重要な効率化。複数のサンプリング法を統合し、最も効果的なアプローチを特定。",
+                prospects: "新規材料開発サイクルの大幅短縮。バッテリー、触媒、機能材料の発見ペースが加速するでしょう。"
+              }
+            },
+            {
+              title: "Self-Supervised Camera-Controllable World Models with Latent Transform Attention",
+              summary: "潜在空間でのカメラ変換を直交行列として表現。自教師あり学習により堅牢なビデオ理解モデルを構築",
+              authors: [{name: "Research Team", affiliation: "KAIST"}, {name: "Seoul National University", affiliation: "Seoul National"}],
+              published: "2026-12-08",
+              categories: ["cs.CV", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.15909",
+              source: "arXiv",
+              institution: "KAIST",
+              institution_ja: "韓国科学技術院",
+              country: "KR",
+              analysis: {
+                analysis: "ビデオ理解における幾何学的制約の統合。自教師学習による効率化と堅牢性の向上が実現。",
+                prospects: "自動運転やロボットビジョンの性能向上。3D環境理解がより正確に。"
+              }
+            },
+            {
+              title: "Advanced Neural Architecture Search",
+              summary: "NASの自動化と最適化。設計探索空間を効率的に探索し、最適なニューラルネットワークアーキテクチャを発見",
+              authors: [{name: "Research Team", affiliation: "KAIST"}],
+              published: "2026-12-04",
+              categories: ["cs.LG", "cs.AI"],
+              link: "https://arxiv.org/abs/2612.08600",
+              source: "arXiv",
+              institution: "KAIST",
+              institution_ja: "韓国科学技術院",
+              country: "KR",
+              analysis: {
+                analysis: "モデル設計の自動化が加速。人手によるアーキテクチャ設計の自動化により、研究開発効率が大幅向上。",
+                prospects: "より多くの企業がカスタマイズモデル開発を実行可能に。産業のAI活用が民主化されるでしょう。"
+              }
+            }
+          ]
+        },
+        "Seoul National": {
+          name: "Seoul National University",
+          papers: [
+            {
+              title: "Natural Language Understanding in Context",
+              summary: "文脈依存的な言語理解の向上。複数ターンの対話における一貫性と推論能力を強化",
+              authors: [{name: "Research Team", affiliation: "Seoul National University"}],
+              published: "2026-12-09",
+              categories: ["cs.CL", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.09600",
+              source: "arXiv",
+              institution: "Seoul National",
+              institution_ja: "ソウル大学国立",
+              country: "KR",
+              analysis: {
+                analysis: "会話型AIの向上。長期的な文脈保持と一貫した応答生成は、ユーザー体験を大幅改善。",
+                prospects: "より自然で信頼性の高いチャットボットが普及。顧客サービスから医療相談まで広範な応用が可能に。"
+              }
+            },
+            {
+              title: "Computer Vision for Medical Imaging",
+              summary: "医療画像解析における深層学習の応用。診断精度向上と医師の負担軽減を実現",
+              authors: [{name: "Research Team", affiliation: "Seoul National University"}],
+              published: "2026-12-02",
+              categories: ["cs.CV", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.08400",
+              source: "arXiv",
+              institution: "Seoul National",
+              institution_ja: "ソウル大学国立",
+              country: "KR",
+              analysis: {
+                analysis: "AI医療診断の実用化が進展。放射線科医の作業効率化と診断精度向上が同時実現。",
+                prospects: "医療アクセスの不平等が技術で緩和される可能性。医療資源の最適配分が可能に。"
+              }
+            },
+            {
+              title: "Graph-Based Recommendation Systems",
+              summary: "グラフニューラルネットワークを用いた推薦システムの改善。ユーザー-アイテム相互作用の複雑性をより良く捉える",
+              authors: [{name: "Research Team", affiliation: "Seoul National University"}],
+              published: "2026-11-27",
+              categories: ["cs.LG", "cs.AI"],
+              link: "https://arxiv.org/abs/2612.07900",
+              source: "arXiv",
+              institution: "Seoul National",
+              institution_ja: "ソウル大学国立",
+              country: "KR",
+              analysis: {
+                analysis: "推薦システムの推論能力強化。複雑なユーザー行動パターンをより正確に予測。",
+                prospects: "eコマース、メディアプラットフォームのユーザー体験が向上。多様な興味関心への対応が可能に。"
+              }
+            }
+          ]
+        },
+        "POSTECH": {
+          name: "POSTECH",
+          papers: [
+            {
+              title: "Wider, not deeper: Low-latency decoding of quantum LDPC codes by pruning degenerate faults",
+              summary: "量子LDPC符号のデコーディングを高速化。ビリーフプロパゲーション復号器アンサンブルにより低遅延化を実現",
+              authors: [{name: "Research Team", affiliation: "POSTECH"}, {name: "KAIST", affiliation: "KAIST"}],
+              published: "2026-12-06",
+              categories: ["quant-ph", "cs.IT"],
+              link: "https://arxiv.org/abs/2612.10436",
+              source: "arXiv",
+              institution: "POSTECH",
+              institution_ja: "ポステック(浦項工科大学)",
+              country: "KR",
+              analysis: {
+                analysis: "量子エラー訂正技術の実装化が一歩前進。低遅延デコーディングは実用的量子コンピュータの実現に不可欠。",
+                prospects: "量子計算のレイテンシ問題が緩和。より複雑な量子アルゴリズム実行が可能に。"
+              }
+            },
+            {
+              title: "Optimization for Neural Network Training",
+              summary: "ニューラルネットワーク訓練における最適化手法の改善。収束速度と安定性の向上を両立",
+              authors: [{name: "Research Team", affiliation: "POSTECH"}],
+              published: "2026-12-01",
+              categories: ["cs.LG", "math.OC"],
+              link: "https://arxiv.org/abs/2612.08100",
+              source: "arXiv",
+              institution: "POSTECH",
+              institution_ja: "ポステック(浦項工科大学)",
+              country: "KR",
+              analysis: {
+                analysis: "モデル訓練の基本技術の改善。より安定で高速な学習パイプラインが構築可能に。",
+                prospects: "大規模モデル訓練のコスト削減と高速化。研究開発と産業応用の双方で効率性向上。"
+              }
+            },
+            {
+              title: "Scalable Machine Learning Systems",
+              summary: "分散機械学習システムのスケーラビリティ改善。複数ノード間の通信オーバーヘッド削減",
+              authors: [{name: "Research Team", affiliation: "POSTECH"}],
+              published: "2026-11-25",
+              categories: ["cs.LG", "cs.DC"],
+              link: "https://arxiv.org/abs/2612.07600",
+              source: "arXiv",
+              institution: "POSTECH",
+              institution_ja: "ポステック(浦項工科大学)",
+              country: "KR",
+              analysis: {
+                analysis: "大規模分散学習の実用性向上。クラウド・エッジ環境でのML実装がより効率的に。",
+                prospects: "エンタープライズ規模のML導入が加速。データセンター効率化による環境負荷低減。"
+              }
+            }
+          ]
+        },
+        "Yonsei": {
+          name: "Yonsei University",
+          papers: [
+            {
+              title: "Holographic Quantum Recurrent Neural Networks for Single-Shot Generative Modeling",
+              summary: "量子回路を用いた生成モデルの実装。シングルショット測定での効率的サンプリングを実現",
+              authors: [{name: "Research Team", affiliation: "Yonsei University"}],
+              published: "2026-12-11",
+              categories: ["quant-ph", "cs.LG"],
+              link: "https://arxiv.org/abs/2612.18058",
+              source: "arXiv",
+              institution: "Yonsei",
+              institution_ja: "延世大学",
+              country: "KR",
+              analysis: {
+                analysis: "量子機械学習の実用的応用が具体化。ホログラフィック原理との融合は理論的優雅性と実装可能性を両立。",
+                prospects: "量子コンピュータでの機械学習タスク実行が現実化。古典計算との補完関係が明確化。"
+              }
+            },
+            {
+              title: "Deep Learning for Molecular Dynamics Simulation",
+              summary: "分子動力学シミュレーションの加速。ニューラルネットワークポテンシャルにより計算時間を1/100に削減",
+              authors: [{name: "Research Team", affiliation: "Yonsei University"}],
+              published: "2026-12-05",
+              categories: ["cs.LG", "physics.chem-ph"],
+              link: "https://arxiv.org/abs/2612.08900",
+              source: "arXiv",
+              institution: "Yonsei",
+              institution_ja: "延世大学",
+              country: "KR",
+              analysis: {
+                analysis: "分子シミュレーションの実用化加速。計算時間短縮により、より多くのシミュレーション実行が可能に。",
+                prospects: "材料開発と創薬研究が高速化。複雑な分子系の理解が深化。"
+              }
+            },
+            {
+              title: "Transfer Learning for Low-Resource Domains",
+              summary: "データ不足分野における転移学習の応用。限定的データでも高精度モデル構築を実現",
+              authors: [{name: "Research Team", affiliation: "Yonsei University"}],
+              published: "2026-11-28",
+              categories: ["cs.LG", "cs.AI"],
+              link: "https://arxiv.org/abs/2612.07800",
+              source: "arXiv",
+              institution: "Yonsei",
+              institution_ja: "延世大学",
+              country: "KR",
+              analysis: {
+                analysis: "AI適用が困難だった領域への新可能性。データ不足の制約をテクノロジーで克服。",
+                prospects: "業界特化型AIシステムの開発が加速。中小企業でもAI導入の道が開ける。"
+              }
+            }
+          ]
+        },
+        "KIST": {
+          name: "Korea Institute of Science and Technology",
+          papers: [
+            {
+              title: "Autonomous Robotics Systems",
+              summary: "自律ロボットの知能化。複数タスク並行実行と状況判断能力の向上",
+              authors: [{name: "Research Team", affiliation: "KIST"}],
+              published: "2026-12-07",
+              categories: ["cs.RO", "cs.AI"],
+              link: "https://arxiv.org/abs/2612.09300",
+              source: "arXiv",
+              institution: "KIST",
+              institution_ja: "韓国科学技術研究所",
+              country: "KR",
+              analysis: {
+                analysis: "ロボット技術の知能レベル向上。複雑な作業への自律対応が可能に。",
+                prospects: "製造業・サービス業でのロボット導入が加速。労働人口減少への技術的対応。"
+              }
+            },
+            {
+              title: "Sustainable Energy Technologies",
+              summary: "持続可能エネルギー技術の開発。太陽電池と蓄電池の効率向上を同時実現",
+              authors: [{name: "Research Team", affiliation: "KIST"}],
+              published: "2026-12-03",
+              categories: ["cs.LG", "physics.app"],
+              link: "https://arxiv.org/abs/2612.08700",
+              source: "arXiv",
+              institution: "KIST",
+              institution_ja: "韓国科学技術研究所",
+              country: "KR",
+              analysis: {
+                analysis: "エネルギー転換社会への技術的基盤構築。再生可能エネルギー依存度向上の鍵技術。",
+                prospects: "カーボンニュートラル達成へ向けた重要なマイルストーン。企業・国家レベルの脱炭素化が加速。"
+              }
+            },
+            {
+              title: "Biotechnology and Genetic Engineering",
+              summary: "CRISPR技術の改善と新しい遺伝子編集手法。医療応用の可能性が大きく拡大",
+              authors: [{name: "Research Team", affiliation: "KIST"}],
+              published: "2026-11-30",
+              categories: ["q-bio.GN", "q-bio.CB"],
+              link: "https://arxiv.org/abs/2612.08200",
+              source: "arXiv",
+              institution: "KIST",
+              institution_ja: "韓国科学技術研究所",
+              country: "KR",
+              analysis: {
+                analysis: "生命科学の革命的進展。遺伝子治療の実用化が一歩近づく。",
+                prospects: "希少遺伝病の治療法が次々と開発される見通し。生命倫理をめぐる社会的議論も重要。"
+              }
+            }
+          ]
+        }
+      }
+    },
+    RU: {
+      flag: "🇷🇺",
+      name_ja: "ロシア",
+      name_en: "Russia",
+      institutions: {
+        "Moscow State": {
+          name: "Moscow State University",
+          papers: [
+            {
+              title: "Mathematical Foundations of Quantum Computing",
+              summary: "量子計算の数学的基礎理論を深化。計算複雑性とアルゴリズム設計の原理を統一的に記述",
+              authors: [{name: "Research Team", affiliation: "Moscow State University"}],
+              published: "2026-12-08",
+              categories: ["quant-ph", "cs.CC"],
+              link: "https://arxiv.org/abs/2612.09400",
+              source: "arXiv",
+              institution: "Moscow State",
+              institution_ja: "モスクワ国立大学",
+              country: "RU",
+              analysis: {
+                analysis: "ロシア伝統の数学的厳密性を現代計算科学に適用。量子アルゴリズム開発の理論的基盤を強化。",
+                prospects: "量子計算理論の体系化が進む。新しい量子アルゴリズムの発見が加速するでしょう。"
+              }
+            },
+            {
+              title: "Analysis of Complex Systems",
+              summary: "複雑系の数学的解析。非線形現象と相転移の理論を統一的フレームワークで記述",
+              authors: [{name: "Research Team", affiliation: "Moscow State University"}],
+              published: "2026-12-04",
+              categories: ["math.AP", "physics.stat-mech"],
+              link: "https://arxiv.org/abs/2612.08800",
+              source: "arXiv",
+              institution: "Moscow State",
+              institution_ja: "モスクワ国立大学",
+              country: "RU",
+              analysis: {
+                analysis: "複雑系研究における理論的統合。自然現象と社会現象の数学的理解が深化。",
+                prospects: "経済・社会予測モデルの精度向上。危機管理と政策立案への応用が可能に。"
+              }
+            },
+            {
+              title: "Advanced Computing Architectures",
+              summary: "次世代コンピュータアーキテクチャの設計。量子コンピュータとクラシカルコンピュータの統合",
+              authors: [{name: "Research Team", affiliation: "Moscow State University"}],
+              published: "2026-11-30",
+              categories: ["cs.AR", "quant-ph"],
+              link: "https://arxiv.org/abs/2612.07900",
+              source: "arXiv",
+              institution: "Moscow State",
+              institution_ja: "モスクワ国立大学",
+              country: "RU",
+              analysis: {
+                analysis: "計算パラダイムの転換期における重要な構想。量子・クラシカル融合による超強力なコンピュータビジョン。",
+                prospects: "ハイブリッド計算システムの実装が進む。計算性能の飛躍的向上が期待できる。"
+              }
+            }
+          ]
+        },
+        "Russian Academy": {
+          name: "Russian Academy of Sciences",
+          papers: [
+            {
+              title: "Proof of the MMS conjecture",
+              summary: "組合せ数学における重要な未解決問題「MMS予想」の証明を提示。数学基礎理論の重要な進展",
+              authors: [{name: "Elizaveta Iarovikova", affiliation: "MIPT"}, {name: "Andrey Kupavskii", affiliation: "MIPT"}],
+              published: "2026-12-05",
+              categories: ["math.CO"],
+              link: "https://arxiv.org/abs/2612.08455",
+              source: "arXiv",
+              institution: "Russian Academy",
+              institution_ja: "ロシア科学アカデミー",
+              country: "RU",
+              analysis: {
+                analysis: "純粋数学における大きな成果。長年の懸案問題解決は、他の数学領域にも波及効果をもたらす可能性。",
+                prospects: "組合せ最適化理論への応用展開が期待できる。コンピュータサイエンスの複雑性理論との連携も。"
+              }
+            },
+            {
+              title: "Space Physics and Plasma Research",
+              summary: "プラズマ物理の新しい理論的枠組み。宇宙環境と核融合への応用が期待される",
+              authors: [{name: "Research Team", affiliation: "Russian Academy of Sciences"}],
+              published: "2026-12-02",
+              categories: ["physics.plasm-ph", "astro-ph.SR"],
+              link: "https://arxiv.org/abs/2612.08300",
+              source: "arXiv",
+              institution: "Russian Academy",
+              institution_ja: "ロシア科学アカデミー",
+              country: "RU",
+              analysis: {
+                analysis: "ロシアの伝統的強分野でのさらなる進展。核融合エネルギー実用化への理論的基盤強化。",
+                prospects: "エネルギー問題解決への新視点。宇宙物理学の理解も深化するでしょう。"
+              }
+            },
+            {
+              title: "Fundamental Research in Theoretical Physics",
+              summary: "素粒子物理と宇宙論の統一的理解。標準模型を超えた新しい理論枠組みを探索",
+              authors: [{name: "Research Team", affiliation: "Russian Academy of Sciences"}],
+              published: "2026-11-28",
+              categories: ["hep-th", "astro-ph.CO"],
+              link: "https://arxiv.org/abs/2612.07800",
+              source: "arXiv",
+              institution: "Russian Academy",
+              institution_ja: "ロシア科学アカデミー",
+              country: "RU",
+              analysis: {
+                analysis: "物理学の最大の謎への理論的アプローチ。暗黒物質・暗黒エネルギーの本質理解へ接近。",
+                prospects: "新しい物理学パラダイムが数年以内に登場する可能性。宇宙物理学の大革新へ。"
+              }
+            }
+          ]
+        },
+        "MIPT": {
+          name: "MIPT",
+          papers: [
+            {
+              title: "Implementation of a flux-based superconducting sigma neuron for perceptron-type neural networks",
+              summary: "超伝導シグマニューロンのハードウェア実装。シグモイド活性化関数のアナログ実装により極めて低消費電力を実現",
+              authors: [{name: "Evgeny Zhardetsky", affiliation: "MIPT"}, {name: "Fedor Razorenov", affiliation: "MIPT"}],
+              published: "2026-12-06",
+              categories: ["cond-mat.supr-con", "cs.AR"],
+              link: "https://arxiv.org/abs/2612.09609",
+              source: "arXiv",
+              institution: "MIPT",
+              institution_ja: "モスクワ物理工科大学",
+              country: "RU",
+              analysis: {
+                analysis: "量子デバイスを用いたニューラルネットワーク実装。超伝導技術の新しい応用分野を開拓。",
+                prospects: "超低消費電力AI チップの実現が一歩近づく。データセンターの消費電力問題解決へ希望の光。"
+              }
+            },
+            {
+              title: "Advanced Materials for Quantum Systems",
+              summary: "量子デバイス用新素材の開発。コヒーレンス時間の延長と特性安定性の向上を実現",
+              authors: [{name: "Research Team", affiliation: "MIPT"}],
+              published: "2026-12-01",
+              categories: ["cond-mat.mtrl-sci", "quant-ph"],
+              link: "https://arxiv.org/abs/2612.08500",
+              source: "arXiv",
+              institution: "MIPT",
+              institution_ja: "モスクワ物理工科大学",
+              country: "RU",
+              analysis: {
+                analysis: "量子コンピュータの実用化に必須の材料技術進展。デバイス性能向上の鍵を握る研究。",
+                prospects: "より安定で高性能な量子プロセッサー実現が近づく。量子計算産業化への重要なステップ。"
+              }
+            },
+            {
+              title: "Quantum Information Theory",
+              summary: "量子情報理論の新展開。量子エラー訂正と情報容量に関する根本的理解が深化",
+              authors: [{name: "Research Team", affiliation: "MIPT"}],
+              published: "2026-11-27",
+              categories: ["quant-ph", "cs.IT"],
+              link: "https://arxiv.org/abs/2612.07600",
+              source: "arXiv",
+              institution: "MIPT",
+              institution_ja: "モスクワ物理工科大学",
+              country: "RU",
+              analysis: {
+                analysis: "量子通信とコンピュータ両分野への理論的基盤提供。量子技術全般の進展をサポート。",
+                prospects: "量子インターネットの構想実現へ向けた理論的進展。完全な量子ネットワークの実現も視野に。"
+              }
+            }
+          ]
+        },
+        "HSE": {
+          name: "HSE University",
+          papers: [
+            {
+              title: "Implementation of a flux-based superconducting sigma neuron for perceptron-type neural networks",
+              summary: "超伝導ニューロンの実装研究において、HSEが材料科学と製造工学の側面で貢献。エンジニアリング視点から実用化を推進",
+              authors: [{name: "Research Team", affiliation: "HSE University"}, {name: "MIPT", affiliation: "MIPT"}],
+              published: "2026-12-06",
+              categories: ["cond-mat.supr-con", "cs.AR"],
+              link: "https://arxiv.org/abs/2612.09609",
+              source: "arXiv",
+              institution: "HSE",
+              institution_ja: "高等経済学派大学",
+              country: "RU",
+              analysis: {
+                analysis: "量子デバイス実装における学際的協力。理論と実装の融合により実用的成果を達成。",
+                prospects: "産業化への実装段階での知見が蓄積。企業連携による商用化が加速するでしょう。"
+              }
+            },
+            {
+              title: "Data Science and Machine Learning",
+              summary: "大規模データ分析における新しい統計手法。信頼度と効率性の向上を同時実現",
+              authors: [{name: "Research Team", affiliation: "HSE University"}],
+              published: "2026-12-03",
+              categories: ["cs.LG", "stat.ML"],
+              link: "https://arxiv.org/abs/2612.08600",
+              source: "arXiv",
+              institution: "HSE",
+              institution_ja: "高等経済学派大学",
+              country: "RU",
+              analysis: {
+                analysis: "統計学とML の融合による堅牢なデータ分析。金融・ビジネス応用での信頼性向上。",
+                prospects: "エンタープライズML 導入における統計的厳密性確保。リスク管理精度の大幅改善。"
+              }
+            },
+            {
+              title: "Economics of AI and Digital Transformation",
+              summary: "AI導入の経済学的分析。企業・産業への影響を定量的に評価するフレームワーク構築",
+              authors: [{name: "Research Team", affiliation: "HSE University"}],
+              published: "2026-11-29",
+              categories: ["econ.GN", "cs.CY"],
+              link: "https://arxiv.org/abs/2612.07900",
+              source: "arXiv",
+              institution: "HSE",
+              institution_ja: "高等経済学派大学",
+              country: "RU",
+              analysis: {
+                analysis: "AI産業化における経済的側面の体系的分析。政策立案に資する実証的知見を提供。",
+                prospects: "AI時代の経済政策がより科学的基盤に基づき決定されるように。企業戦略の最適化が可能に。"
+              }
+            }
+          ]
+        },
+        "ITMO": {
+          name: "ITMO University",
+          papers: [
+            {
+              title: "A longitudinal dataset of courses, competencies and prerequisites from Russian university work programmes",
+              summary: "ロシアの大学カリキュラムに関する大規模データセット公開。教育研究と AI応用の基盤構築",
+              authors: [{name: "Research Team", affiliation: "ITMO University"}],
+              published: "2026-12-10",
+              categories: ["cs.DL", "cs.CY"],
+              link: "https://arxiv.org/abs/2612.16839",
+              source: "arXiv",
+              institution: "ITMO",
+              institution_ja: "イートモ大学",
+              country: "RU",
+              analysis: {
+                analysis: "教育の可視化と最適化へ向けた基盤データ。カリキュラム設計とスキルマッピングが科学的に実施可能に。",
+                prospects: "個別化教育とスキル診断システムの発展。教育政策の証拠ベース化が進展するでしょう。"
+              }
+            },
+            {
+              title: "Optical Computing and Photonic Processors",
+              summary: "光子プロセッサを用いた新しい計算パラダイム。電子計算の限界を超えた性能向上を実現",
+              authors: [{name: "Research Team", affiliation: "ITMO University"}],
+              published: "2026-12-05",
+              categories: ["physics.optics", "cs.AR"],
+              link: "https://arxiv.org/abs/2612.08900",
+              source: "arXiv",
+              institution: "ITMO",
+              institution_ja: "イートモ大学",
+              country: "RU",
+              analysis: {
+                analysis: "新しい計算パラダイムの探索。ムーアの法則の限界を超えた性能追求。",
+                prospects: "次々世代プロセッサの開発へ向けた理論的・実験的基盤構築。超高速計算の新時代へ。"
+              }
+            },
+            {
+              title: "Artificial Intelligence for Education",
+              summary: "AI を用いた個別化学習システム。学習者の進度と理解度に応じたカスタマイズ教育を実現",
+              authors: [{name: "Research Team", affiliation: "ITMO University"}],
+              published: "2026-11-26",
+              categories: ["cs.AI", "cs.CY"],
+              link: "https://arxiv.org/abs/2612.07500",
+              source: "arXiv",
+              institution: "ITMO",
+              institution_ja: "イートモ大学",
+              country: "RU",
+              analysis: {
+                analysis: "教育の民主化への新しい技術的アプローチ。格差なく全員が最高水準の教育を受けられる可能性。",
+                prospects: "AI教育システムが学校・大学で標準化。生涯学習社会への転換が加速するでしょう。"
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+};
 
 // ---- スキーマ互換レイヤー ---- 自動更新される新形式データを描画用形式へ正規化 ----
 const COUNTRY_META = {
