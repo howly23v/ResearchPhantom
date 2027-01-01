@@ -45,9 +45,9 @@ Acquisition failure leaves the previous archive intact and fails the Actions run
 | `data/briefings/*.json` | Japanese briefings for the day's picks (same hash as the snapshot) |
 | `data/seed.json` | Existing institution-specific data |
 | `.github/workflows/update-papers.yml` | Daily update, briefing generation and explicit Pages deployment |
-| `portfolio/` | Portfolio page; add a work by appending one entry to `portfolio/works.js` |
+| `portfolio/` | Portfolio page; add a work by appending one entry to `portfolio/works.js`. Hover previews in `portfolio/previews/` are recorded by `scripts/record_previews.mjs` |
 
-Verification: `python -m unittest discover -s tests -v`, `node tests/test_archive_ui.mjs`, `node tests/test_storyboards.mjs` and `node tests/test_portfolio.mjs`.
+Verification: `python -m unittest discover -s tests -v`, `node tests/test_archive_ui.mjs`, `node tests/test_storyboards.mjs` and `node tests/test_portfolio.mjs`. With Playwright installed: `node tests/test_portfolio_preview.mjs`.
 
 ---
 

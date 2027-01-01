@@ -1,6 +1,6 @@
 // Portfolio work entries: every card needs the fields the page renders, and links must be real https URLs.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import vm from 'node:vm';
 
 const ctx = { window: {} };
@@ -27,4 +27,20 @@ assert.ok(works.filter((w) => w.featured).length >= 1, 'at least one featured wo
 
 const html = readFileSync(new URL('../portfolio/index.html', import.meta.url), 'utf8');
 assert.ok(html.includes('<script src="works.js"></script>'), 'page loads works.js');
-console.log(`portfolio: ${works.length} works OK`);
+// Previews: every recorded work exists, has its files, stays light, and its captions run in order.
+vm.runInNewContext(readFileSync(new URL('../portfolio/previews/previews.js', import.meta.url), 'utf8'), ctx);
+const previews = Object.entries(ctx.window.PREVIEWS);
+for (const [id, p] of previews) {
+  assert.ok(works.some((w) => w.id === id), `${id}: preview belongs to a listed work`);
+  for (const ext of ['mp4', 'jpg']) {
+    const file = new URL(`../portfolio/previews/${id}.${ext}`, import.meta.url);
+    assert.ok(existsSync(file), `${id}.${ext} exists`);
+    assert.ok(statSync(file).size < 1.5e6, `${id}.${ext} is under 1.5 MB`);
+  }
+  assert.match(p.recorded, /^\d{4}\.(0[1-9]|1[0-2])$/, `${id}: recorded month`);
+  assert.equal(p.steps[0][0], 0, `${id}: a caption shows from the start`);
+  p.steps.forEach(([at, text], i) => assert.ok(text && at < (p.steps[i + 1]?.[0] ?? p.seconds), `${id}: caption ${i + 1} has text and time on screen`));
+}
+for (const w of works.filter((w) => w.featured || w.links.live)) assert.ok(ctx.window.PREVIEWS[w.id], `${w.id}: featured and live works have a preview`);
+
+console.log(`portfolio: ${works.length} works, ${previews.length} previews OK`);

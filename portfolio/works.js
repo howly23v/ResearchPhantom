@@ -6,9 +6,12 @@
 // cats      : ai / research / creative / web3 / tool から1つ以上
 // series    : 同じアイデアを育てた作品群（"phantom" | "mythos"）。無ければ省略
 // featured  : true にすると冒頭の「代表作」に大きく表示
-// hue       : カバー画像の色相（0–360）
+// hue       : 作品の色相（0–360）。いまのページでは使っていません
 // problem / build / point : 代表作のケーススタディ（課題 → 作ったもの → 工夫）
 // links.live は実際に開ける公開URLだけを書きます
+//
+// 画面のある作品は previews/<id>.mp4 と <id>.jpg があると、かざしたときに動きます。
+// 撮り方は scripts/record_previews.mjs を参照（録画が無くても、画面なしの行として表示されます）
 window.WORKS = [
   {
     id: 'researchphantom',

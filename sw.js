@@ -12,6 +12,8 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Preview videos are fetched in byte ranges (206), which the Cache API cannot store.
+  if (url.pathname.includes('/portfolio/previews/')) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     try {
