@@ -16,7 +16,7 @@ from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
-FEEDS = ('cs.AI', 'cs.LG', 'cs.CL', 'cs.CV', 'physics', 'hep-th', 'hep-ph',
+FEEDS = ('cs.AI', 'cs.LG', 'cs.CL', 'cs.CV', 'cs.RO', 'physics', 'hep-th', 'hep-ph',
          'hep-ex', 'hep-lat', 'astro-ph', 'q-bio', 'quant-ph', 'cond-mat', 'eess')
 
 

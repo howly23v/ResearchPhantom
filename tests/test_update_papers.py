@@ -32,6 +32,7 @@ class DailyArchive(unittest.TestCase):
         self.assertEqual(papers[0]['announce_type'], 'new')
         self.assertEqual(set(papers[0]['categories']), set(updater.FEEDS))
         self.assertEqual(delays, [3] * (len(updater.FEEDS) - 1))
+        self.assertIn('cs.RO', updater.FEEDS, 'drone and flight-control papers are listed in robotics')
 
     def test_failure_leaves_catalog_untouched(self):
         with tempfile.TemporaryDirectory() as directory:
